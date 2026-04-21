@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Ethereal Birthday | A Celebration of You</title>
+  <!-- Google Fonts for elegant typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fdf8f0 0%, #f9e8df 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2e2a28;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* animated confetti-like floating particles */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+      font-size: 1.2rem;
+      animation: floatUp 12s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* main container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* hero section with glassmorphism */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      border-radius: 3rem;
+      background: rgba(255, 245, 235, 0.6);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.15);
+      margin-bottom: 3rem;
+      border: 1px solid rgba(255, 215, 190, 0.7);
+    }
+
+    .birthday-icon {
+      font-size: 4.8rem;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.1));
+      display: inline-block;
+      animation: gentleSway 3s infinite ease-in-out;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c94f2b, #e27b58, #b23c1c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 1rem 0 0.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #7b5a4b;
+      max-width: 600px;
+      margin: 0 auto;
+      border-top: 1px dashed #eccaba;
+      padding-top: 1rem;
+    }
+
+    /* floating card grid */
+    .cards-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 4rem 0 3rem;
+    }
+
+    .card {
+      background: rgba(255, 253, 250, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 2.5rem;
+      padding: 1.8rem 1.5rem;
+      flex: 1 1 280px;
+      max-width: 320px;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 220, 190, 0.6);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 252, 245, 0.95);
+      box-shadow: 0 30px 40px -18px rgba(0, 0, 0, 0.2);
+      border-color: #ffcdb0;
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #e06941;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #482e22;
+    }
+
+    .card p {
+      color: #7c5f4e;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* special gift reveal area */
+    .gift-area {
+      background: radial-gradient(circle at 30% 10%, rgba(255,225,200,0.4), rgba(250,215,185,0.2));
+      border-radius: 2.8rem;
+      padding: 2rem;
+      margin: 2rem 0 2.5rem;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .gift-button {
+      background: #e06941;
+      border: none;
+      padding: 1rem 2.4rem;
+      border-radius: 3rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px rgba(192, 85, 35, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .gift-button i {
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .gift-button:hover {
+      background: #c24d28;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(192, 85, 35, 0.4);
+    }
+
+    .gift-button:hover i {
+      transform: scale(1.1);
+    }
+
+    .surprise-message {
+      margin-top: 1.8rem;
+      background: rgba(255,248,235,0.9);
+      border-radius: 2rem;
+      padding: 1.2rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #a3411f;
+      border-left: 6px solid #ffac85;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(10px);
+      visibility: hidden;
+    }
+
+    .surprise-message.show {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    /* countdown timer */
+    .countdown-wrapper {
+      background: #fff6ef;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin: 2rem 0;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .countdown-title {
+      font-weight: 600;
+      color: #ac5a3a;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.6rem;
+    }
+
+    .time-block {
+      background: white;
+      padding: 0.6rem 1rem;
+      border-radius: 2rem;
+      min-width: 80px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      border: 1px solid #ffe0ce;
+    }
+
+    .time-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      color: #d1552c;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: #b28466;
+    }
+
+    /* music note floating decoration */
+    .music-note {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,240,0.7);
+      backdrop-filter: blur(5px);
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 99;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+      color: #c26a44;
+    }
+
+    .music-note:hover {
+      background: #ffe8dd;
+      transform: scale(1.05);
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.85rem;
+      color: #c39279;
+      border-top: 1px solid #f0dacd;
+      padding-top: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      h1 { font-size: 2.2rem; }
+      .hero { padding: 2rem 1rem; }
+      .card { flex: 1 1 100%; max-width: 100%; }
+      .time-block { min-width: 65px; }
+      .time-number { font-size: 1.4rem; }
+    }
+
+    /* custom cursor spark effect (tiny) */
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      width: 6px;
+      height: 6px;
+      background: #ffa263;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0.8;
+      animation: sparkFade 0.8s ease-out forwards;
+      z-index: 9999;
+    }
+
+    @keyframes sparkFade {
+      0% { opacity: 0.9; transform: scale(1); }
+      100% { opacity: 0; transform: scale(3); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- floating particles (birthday themed) -->
+<div id="particlesContainer"></div>
+
+<!-- music toggle (ambient feel) -->
+<div class="music-note" id="musicToggle">
+  <i class="fas fa-music"></i> <span id="musicStatus">Play Melody</span>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<main class="container">
+  <div class="hero">
+    <div class="birthday-icon">
+      ⊹ ࣪˖🍰₊˚⊹♡
+    </div>
+    <h1>Happy Birthday, Dear Lyza! ✨</h1>
+    <div class="tagline">
+      Another trip around the sun, more magic, more joy and this day is all about you. < 3 Baobei666
+    </div>
+  </div>
+
+  <!-- aesthetic info cards -->
+  <div class="cards-section">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-cake-candles"></i></div>
+      <h3>Sweet Wishes</h3>
+      <p>May your day be layered with happiness, frosted with love, and sprinkled with laughter.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-star"></i></div>
+      <h3>You Shine Bright</h3>
+      <p>Like the candles on your cake, your light makes the world more beautiful. Keep glowing.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-gift"></i></div>
+      <h3>Endless Joys</h3>
+      <p>Every moment is a gift. Today, celebrate the incredible person you are.</p>
+    </div>
+  </div>
+
+  <!-- birthday countdown / celebratory timer (shows until next birthday, or current day highlight) -->
+  <div class="countdown-wrapper">
+    <div class="countdown-title"><i class="far fa-clock"></i> &nbsp; Celebrating your special day &nbsp; 🎉</div>
+    <div class="timer" id="birthdayTimer">
+      <div class="time-block"><span class="time-number" id="days">00</span><div class="time-label">Days</div></div>
+      <div class="time-block"><span class="time-number" id="hours">00</span><div class="time-label">Hours</div></div>
+      <div class="time-block"><span class="time-number" id="minutes">00</span><div class="time-label">Minutes</div></div>
+      <div class="time-block"><span class="time-number" id="seconds">00</span><div class="time-label">Seconds</div></div>
+    </div>
+    <p style="font-size: 0.8rem; margin-top: 12px; opacity: 0.7;">✨ Countdown to next birthday and enjoy today's magic ✨</p>
+  </div>
+
+  <!-- interactive gift reveal -->
+  <div class="gift-area">
+    <button class="gift-button" id="revealGiftBtn">
+      <i class="fas fa-gift"></i> Open your surprise
+    </button>
+    <div id="surpriseBox" class="surprise-message">
+      ✨ TA-DA! ✨<br>
+      A magical birthday wish just for you: May every sunrise bring you hope, every sunset bring you peace, and every moment in between be filled with wonder. You deserve the universe!
+    </div>
+  </div>
+
+  <div class="footer">
+    <i class="fas fa-heart" style="color: #e06941;"></i> Made with love and celebration <i class="fas fa-heart" style="color: #e06941;"></i><br>
+    Happy Birthday! may this year be your most radiant yet.
+  </div>
+</main>
+
+<script>
+  // ---------- FLOATING PARTICLES (CONFETTI / BALLOONS EMOJIS) ----------
+  const particlesContainer = document.getElementById('particlesContainer');
+  const particlesList = ['🎈', '🎉', '✨', '🎂', '🎁', '🌸', '⭐', '🥳', '💖'];
+  const numParticles = 45;
+
+  function createParticle() {
+    const particle = document.createElement('div');
+    particle.classList.add('floating-particle');
+    const randomEmoji = particlesList[Math.floor(Math.random() * particlesList.length)];
+    particle.innerText = randomEmoji;
+    const size = Math.floor(Math.random() * 20 + 16); // 16-36px
+    particle.style.fontSize = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    const duration = Math.random() * 8 + 8; // 8-16s
+    particle.style.animationDuration = duration + 's';
+    particle.style.animationDelay = Math.random() * 5 + 's';
+    particle.style.opacity = Math.random() * 0.5 + 0.3;
+    particlesContainer.appendChild(particle);
+
+    particle.addEventListener('animationend', () => {
+      particle.remove();
+    });
+  }
+
+  for (let i = 0; i < numParticles; i++) {
+    createParticle();
+  }
+  // regenerate particles periodically for constant charm
+  setInterval(() => {
+    if (particlesContainer.children.length < 35) {
+      createParticle();
+    }
+  }, 3000);
+
+  // ---------- BIRTHDAY COUNTDOWN LOGIC (next birthday, but if today, show celebration) ----------
+  function getNextBirthday() {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    // Set birthday date: April 21 (you can change this to any date, but we'll keep it realistic)
+    // For demonstration, we choose a meaningful birthday: Today's simulation? Actually to feel authentic I'll set April 21 (current day if within year)
+    // But to make the demo special: we use April 21 as birthday. If today is Apr 21 -> show "It's today! Happy birthday!"
+    let birthdayThisYear = new Date(currentYear, 3, 21); // month 3 = April
+    if (today > birthdayThisYear) {
+      birthdayThisYear = new Date(currentYear + 1, 3, 21);
+    }
+    return birthdayThisYear;
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const nextBirth = getNextBirthday();
+    const diffMs = nextBirth - now;
+    
+    const isBirthdayToday = (now.getMonth() === 3 && now.getDate() === 21); // April 21
+    
+    const daysElem = document.getElementById('days');
+    const hoursElem = document.getElementById('hours');
+    const minutesElem = document.getElementById('minutes');
+    const secondsElem = document.getElementById('seconds');
+    const timerTitle = document.querySelector('.countdown-title');
+    
+    if (isBirthdayToday) {
+      // It's the special day! Show celebratory countdown of remaining time today
+      const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+      const remainingDay = endOfDay - now;
+      if (remainingDay > 0) {
+        const hrs = Math.floor((remainingDay % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((remainingDay % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((remainingDay % (1000 * 60)) / 1000);
+        daysElem.innerText = '00';
+        hoursElem.innerText = hrs < 10 ? '0'+hrs : hrs;
+        minutesElem.innerText = mins < 10 ? '0'+mins : mins;
+        secondsElem.innerText = secs < 10 ? '0'+secs : secs;
+        timerTitle.innerHTML = '<i class="fas fa-birthday-cake"></i> &nbsp; It\'s your BIRTHDAY today! Celebrate! &nbsp; 🎂';
+      } else {
+        daysElem.innerText = '00';
+        hoursElem.innerText = '00';
+        minutesElem.innerText = '00';
+        secondsElem.innerText = '00';
+        timerTitle.innerHTML = '<i class="fas fa-champagne-glasses"></i> Happiest Birthday! Party on! 🎉';
+      }
+    } else {
+      timerTitle.innerHTML = '<i class="far fa-clock"></i> &nbsp; Countdown to the next birthday magic &nbsp; 🎈';
+      if (diffMs > 0) {
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diffMs % (86400000)) / (3600000));
+        const minutes = Math.floor((diffMs % 3600000) / 60000);
+        const seconds = Math.floor((diffMs % 60000) / 1000);
+        daysElem.innerText = days < 10 ? '0'+days : days;
+        hoursElem.innerText = hours < 10 ? '0'+hours : hours;
+        minutesElem.innerText = minutes < 10 ? '0'+minutes : minutes;
+        secondsElem.innerText = seconds < 10 ? '0'+seconds : seconds;
+      } else {
+        daysElem.innerText = '00';
+        hoursElem.innerText = '00';
+        minutesElem.innerText = '00';
+        secondsElem.innerText = '00';
+      }
+    }
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  
+  // ---------- GIFT SURPRISE REVEAL (with additional mini sparkles) ----------
+  const revealBtn = document.getElementById('revealGiftBtn');
+  const surpriseDiv = document.getElementById('surpriseBox');
+  
+  revealBtn.addEventListener('click', () => {
+    surpriseDiv.classList.add('show');
+    // trigger confetti-like micro burst (canvas-style without library)
+    createConfettiBurst();
+    // optional: change gift button text
+    revealBtn.innerHTML = '<i class="fas fa-envelope-open-text"></i> Surprise Unlocked!';
+    revealBtn.disabled = true;
+    revealBtn.style.opacity = '0.7';
+    revealBtn.style.cursor = 'default';
+  });
+  
+  function createConfettiBurst() {
+    // small canvas confetti simulation
+    const colors = ['#ff9a6e', '#ffb37c', '#ffd966', '#ff8c5a', '#f4a261'];
+    for (let i = 0; i < 80; i++) {
+      const conf = document.createElement('div');
+      conf.style.position = 'fixed';
+      conf.style.width = Math.random() * 8 + 4 + 'px';
+      conf.style.height = Math.random() * 8 + 4 + 'px';
+      conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      conf.style.left = (revealBtn.getBoundingClientRect().left + revealBtn.clientWidth / 2) + 'px';
+      conf.style.top = (revealBtn.getBoundingClientRect().top + revealBtn.clientHeight / 2) + 'px';
+      conf.style.zIndex = '9999';
+      conf.style.pointerEvents = 'none';
+      document.body.appendChild(conf);
+      const angle = Math.random() * 2 * Math.PI;
+      const velocity = Math.random() * 6 + 3;
+      const vx = Math.cos(angle) * velocity;
+      const vy = Math.sin(angle) * velocity - 4;
+      let posX = parseFloat(conf.style.left);
+      let posY = parseFloat(conf.style.top);
+      let opacity = 1;
+      const gravity = 0.2;
+      const decay = 0.02;
+      function animateConfetti() {
+        posX += vx;
+        posY += vy;
+        vy += gravity;
+        opacity -= decay;
+        if (opacity <= 0 || posY > window.innerHeight + 50) {
+          conf.remove();
+          return;
+        }
+        conf.style.left = posX + 'px';
+        conf.style.top = posY + 'px';
+        conf.style.opacity = opacity;
+        requestAnimationFrame(animateConfetti);
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+    // also add some spark emojis flying
+    for (let s = 0; s < 30; s++) {
+      const sparkSpan = document.createElement('div');
+      sparkSpan.innerText = '✨';
+      sparkSpan.style.position = 'fixed';
+      sparkSpan.style.left = (revealBtn.getBoundingClientRect().left + revealBtn.clientWidth/2) + 'px';
+      sparkSpan.style.top = (revealBtn.getBoundingClientRect().top + revealBtn.clientHeight/2) + 'px';
+      sparkSpan.style.fontSize = '20px';
+      sparkSpan.style.pointerEvents = 'none';
+      sparkSpan.style.zIndex = '9999';
+      sparkSpan.style.opacity = '0.9';
+      document.body.appendChild(sparkSpan);
+      let dx = (Math.random() - 0.5) * 12;
+      let dy = (Math.random() - 0.5) * 12 - 8;
+      let life = 1;
+      let x = parseFloat(sparkSpan.style.left);
+      let y = parseFloat(sparkSpan.style.top);
+      function animateSpark() {
+        x += dx;
+        y += dy;
+        dy += 0.2;
+        life -= 0.02;
+        if (life <= 0 || y > window.innerHeight) {
+          sparkSpan.remove();
+          return;
+        }
+        sparkSpan.style.left = x + 'px';
+        sparkSpan.style.top = y + 'px';
+        sparkSpan.style.opacity = life;
+        requestAnimationFrame(animateSpark);
+      }
+      requestAnimationFrame(animateSpark);
+    }
+  }
+  
+  // ---------- BACKGROUND MUSIC (ambient, but user activated) ----------
+  const bgAudio = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggle');
+  const musicStatusSpan = document.getElementById('musicStatus');
+  let isPlaying = false;
+  
+  musicToggleBtn.addEventListener('click', () => {
+    if (!isPlaying) {
+      bgAudio.play().then(() => {
+        isPlaying = true;
+        musicStatusSpan.innerText = 'Playing 🎵';
+        musicToggleBtn.style.background = '#ffe1d0';
+      }).catch(err => {
+        console.log("Audio autoplay prevented, click again if needed");
+        // still toggle UI optimistic, but need user interaction again? Actually we caught error, but we can simulate
+        if (err.name !== 'NotAllowedError') return;
+        alert("Click again to allow music playback. Browser policy requires user gesture.");
+      });
+    } else {
+      bgAudio.pause();
+      isPlaying = false;
+      musicStatusSpan.innerText = 'Play Melody';
+      musicToggleBtn.style.background = 'rgba(255,255,240,0.7)';
+    }
+  });
+  
+  // optional: set volume low for pleasant background
+  if(bgAudio) bgAudio.volume = 0.25;
+  
+  // ---------- MOUSE SPARKLE (aesthetic interactive) ----------
+  function addSpark(e) {
+    const spark = document.createElement('div');
+    spark.classList.add('spark');
+    spark.style.left = e.pageX - 3 + 'px';
+    spark.style.top = e.pageY - 3 + 'px';
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 800);
+  }
+  document.addEventListener('mousemove', (e) => {
+    // throttle a bit for performance: every 5th move for smoothness
+    if (Math.random() < 0.15) addSpark(e);
+  });
+  
+  // also click spark extravaganza
+  document.addEventListener('click', (e) => {
+    for (let i=0;i<6;i++) {
+      setTimeout(() => addSpark(e), i*20);
+    }
+  });
+  
+  // small note: preload the initial floating particles animation style
+  // set special message if birthday today to greet differently
+  function setBirthdayGreetingIfToday() {
+    const today = new Date();
+    if (today.getMonth() === 3 && today.getDate() === 21) {
+      const heroTag = document.querySelector('.tagline');
+      heroTag.innerHTML = "TODAY IS THE DAY! HAPPY BIRTHDAY TO YOU! 🌟<br> May your heart overflow with joy and wonder. Baobei666 <3 ";
+    }
+  }
+  setBirthdayGreetingIfToday();
+  
+  // preload fancy gradient animation 
+  const style = document.createElement('style');
+  style.textContent = `
+    .hero, .card, .gift-area, .countdown-wrapper {
+      transition: all 0.2s ease;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
